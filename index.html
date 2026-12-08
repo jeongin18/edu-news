@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>교육 뉴스</title>
-<meta name="claude:search" content="교사를 위한 교육 뉴스 모음. 접고 펼 수 있는 쟁점마다 정부, 교원단체, 국회, 언론의 입장을 나란히 비교하고 기사 원문 링크와 생각해 볼 거리를 보여 준다. 교육부와 교육청 바로가기를 열고 닫을 수 있고, 분야 필터와 검색, 헤드라인 목록, 메신저용 복사 기능이 있다. 네이비색의 간결한 뉴스 애그리게이터.">
+<meta name="theme-color" content="#14274e"><meta name="description" content="교육 뉴스를 쟁점별로 모아 입장을 비교해 봅니다."><title>교육 뉴스</title>
+<meta name="claude:search" content="교사를 위한 교육 뉴스 모음. 접고 펼 수 있는 쟁점마다 정부, 교원단체, 국회, 언론의 입장을 나란히 비교하고 기사 원문 링크와 생각해 볼 거리를 보여 준다. 교육부와 교육청 바로가기를 열고 닫을 수 있고, 분야 필터와 검색, 헤드라인 목록, 메신저용 복사 기능이 있다. 휴대전화에서는 전용 배치로 바뀐다. 네이비색의 간결한 뉴스 애그리게이터.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* VOICE work: 동료 교사가 함께 보는 뉴스
@@ -75,11 +75,44 @@ small{font-size:13px;color:var(--soft)}
 .fold .chev{width:7px;height:7px}.fold p{color:var(--soft);padding-bottom:10px}
 .empty{padding:60px 0}
 footer{padding-block:24px 36px}
-@media(max-width:700px){.low{grid-template-columns:minmax(0,1fr)}.hd{flex-direction:column;gap:10px}.shut .hd{flex-direction:row;align-items:center}.top .in{flex-wrap:wrap;gap:0 16px}}
+.sb,.swipe,.end{display:none}
+/* 모바일 전용 배치: 아래 M과 같은 기준 */
+@media(max-width:700px){
+.in{padding-inline:16px}
+h1{font-size:24px}.top .in{padding-block:14px 2px}
+.top nav.in,#fields{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top nav.in::-webkit-scrollbar,#fields::-webkit-scrollbar,.sides::-webkit-scrollbar{display:none}
+.top nav.in{gap:20px;padding-block:0 4px}.top nav button,#fields button{flex:none;white-space:nowrap}
+.top nav button:focus-visible,#fields button:focus-visible{outline-offset:-3px}
+.tools{border-bottom:1px solid var(--line)}.tools .in{gap:8px;padding-block:10px}
+#fields{flex:0 0 calc(100% + 16px);margin-right:-16px;padding-right:16px}
+#fields button{border-radius:22px}
+.grp button{font-size:14px;padding:0 11px}
+.sb{display:block;margin-left:auto}#q{display:none;flex:1 0 100%}.find #q{display:block}
+.issue{padding-block:18px 20px}.shut{padding-block:0}
+.hd{position:relative;align-items:center;gap:12px}.shut .hd{padding-block:15px}
+.issue h2,.shut h2{font-size:19px;line-height:1.4;letter-spacing:-.01em}.heads h2{font-size:18px}
+.meta{font-size:13px;margin-bottom:2px}
+.hd .copy{display:none}.hd .tog{border:0;padding:0 4px 0 12px;font-size:0;gap:0}.hd .tog .chev{width:10px;height:10px}
+.hd .tog::after{content:"";position:absolute;inset:0}
+.fact{margin:8px 0 14px}
+.swipe{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.sides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;margin:0 -16px 14px;padding-inline:16px}
+.side{flex:0 0 84%;scroll-snap-align:start;border-radius:8px}
+.side small{line-height:2.2}
+.low{display:block}.note{font-size:16px}
+.sec{border-top:1px solid var(--line)}.sec>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding-right:6px}
+.sec h3{font-size:16px;margin:0}.sec>p{font-size:15px;padding-bottom:14px}.sec .arts{padding-bottom:8px}
+.arts a{padding:12px 0}
+.ask{margin-top:0}.fold>summary{min-height:44px}
+.end{display:flex;gap:8px;margin-top:14px}.end button{flex:1;display:flex;justify-content:center;align-items:center}
+footer{padding-bottom:max(36px,env(safe-area-inset-bottom))}
+}
 </style>
 <div class="tools"><div class="in"><div class="grp" id="fields" role="group" aria-label="분야"></div>
 <div class="grp" id="views" role="group" aria-label="보기 방식"><button data-v="issue" aria-pressed="true">입장 비교</button><button data-v="head" aria-pressed="false">헤드라인만</button></div>
 <div class="grp"><button id="all">모두 접기</button></div>
+<div class="grp sb"><button id="sb" aria-expanded="false" aria-controls="q">검색</button></div>
 <input id="q" type="search" placeholder="쟁점, 단체, 매체 검색" aria-label="뉴스 검색"></div></div>
 <main class="in" id="list"></main>
 <footer class="in"><small>입장은 기사 본문이나 발췌를 Claude가 요약했습니다. 인용하기 전에 원문을 확인해 주세요.</small></footer>
@@ -90,14 +123,16 @@ const link=(u,t)=>`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`,
 let data=[],src=[],field='전체',view='issue',hub=-1;
 const art=a=>`<li>${link(a.u,`<b>${E(a.h)}</b><span>${E([a.m,a.d].filter(Boolean).join(', '))}${a.o?', 공식 자료':''}</span>`)}</li>`;
 const fold=(t,p)=>`<details class="fold"><summary>${t} ${chev}</summary><p>${p}</p></details>`;
-const shut=new Set(),tog=s=>(s?'펼치기 ':'접기 ')+chev;
+const M=matchMedia('(max-width:700px)'),shut=new Set(),tog=s=>(s?'펼치기 ':'접기 ')+chev;
 const KINDS=['gov','union','assembly','press'];
+const copyT=()=>M.matches&&navigator.share?'공유하기':'메신저용 복사';
+const sec=(t,b,open)=>M.matches?`<details class="sec" ${open?'open':''}><summary><h3>${t}</h3>${chev}</summary>${b}</details>`:`<h3>${t}</h3>${b}`;
 const issue=i=>`<article class="issue${shut.has(i.id)?' shut':''}"><div class="hd"><div><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2></div><div class="btns"><button class="copy" data-id="${E(i.id)}">메신저용 복사</button><button class="tog" data-id="${E(i.id)}" aria-expanded="${!shut.has(i.id)}" aria-label="${E(i.title)} 내용">${tog(shut.has(i.id))}</button></div></div>
 <div class="body"><p class="fact">${E(i.fact)}</p>
-${i.sides.length?`<div class="sides">${i.sides.map(s=>`<section class="side" style="--c:var(--${KINDS.includes(s.kind)?s.kind:'press'})"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join('')}</div>`:''}
-<div class="low"><section><h3>기사 원문</h3><ul class="arts">${i.articles.map(art).join('')}</ul></section>
-<div class="note"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}
-${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li><p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div></div></article>`;
+${i.sides.length?`<p class="swipe">입장 ${i.sides.length}개, 옆으로 넘겨 비교해 보세요</p><div class="sides" tabindex="0" role="group" aria-label="입장 비교">${i.sides.map(s=>`<section class="side" style="--c:var(--${KINDS.includes(s.kind)?s.kind:'press'})"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join('')}</div>`:''}
+<div class="low"><section>${sec(`기사 원문${M.matches?' '+i.articles.length+'건':''}`,`<ul class="arts">${i.articles.map(art).join('')}</ul>`)}</section>
+<div class="note">${sec('검토한 내용',`<p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}`)}
+${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li><p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div><div class="end"><button class="copy" data-id="${E(i.id)}">${copyT()}</button><button class="tog" data-id="${E(i.id)}" aria-expanded="true">접기</button></div></div></article>`;
 const heads=i=>`<section class="issue heads"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2><ul class="arts">${i.articles.map(art).join('')}</ul></section>`;
 const label=()=>{$('#all').hidden=view!=='issue';$('#all').textContent=data.length&&shut.size===data.length?'모두 펼치기':'모두 접기'};
 const draw=()=>{label();const q=$('#q').value.trim().toLowerCase();
@@ -110,17 +145,21 @@ $('#hubs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+
  if(s)$('#hub').innerHTML=`<div class="in"><ul class="arts">${s.a.map(art).join('')}<li>${link(s.u,`<b style="font-weight:700;color:var(--acc)">${E(s.n)} ${E(s.go)} 더 보기</b>${s.t?`<span>${E(s.t)}</span>`:''}`)}</li></ul></div>`};
 $('#fields').onclick=e=>{const b=e.target.closest('button');if(b){field=b.dataset.f;document.querySelectorAll('#fields button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}};
 $('#q').oninput=draw;
+$('#sb').onclick=()=>{const o=$('.tools').classList.toggle('find');$('#sb').setAttribute('aria-expanded',o);if(o)$('#q').focus();else if($('#q').value){$('#q').value='';draw()}};
+const mode=()=>{shut.clear();if(M.matches)data.slice(1).forEach(i=>shut.add(i.id))};
+M.addEventListener('change',()=>{mode();draw()});
 $('#all').onclick=()=>{const open=shut.size===data.length;shut.clear();if(!open)data.forEach(i=>shut.add(i.id));draw()};
-$('#list').onclick=async e=>{const t0=e.target.closest('.tog');if(t0){const id=t0.dataset.id,s=!shut.has(id);s?shut.add(id):shut.delete(id);t0.closest('.issue').classList.toggle('shut',s);t0.setAttribute('aria-expanded',!s);t0.innerHTML=tog(s);label();return}
+$('#list').onclick=async e=>{const t0=e.target.closest('.tog');if(t0){const id=t0.dataset.id,s=!shut.has(id),x=t0.closest('.issue'),m=x.querySelector('.hd .tog');s?shut.add(id):shut.delete(id);x.classList.toggle('shut',s);m.setAttribute('aria-expanded',!s);m.innerHTML=tog(s);if(m!==t0){m.focus({preventScroll:true});x.scrollIntoView({block:'nearest'})}label();return}
  const b=e.target.closest('.copy');if(!b)return;const i=data.find(x=>x.id===b.dataset.id);
  const t=`[${i.title}]\n${i.fact}\n\n`+i.sides.map(s=>`- ${s.who}: ${s.say}`).join('\n')+(i.sides.length?'\n\n':'')+i.articles.map(a=>`${a.h} (${a.m})\n${a.u}`).join('\n');
+ if(M.matches&&navigator.share){try{await navigator.share({title:i.title,text:t});return}catch(x){if(x.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{b.textContent='복사하지 못했습니다'}
- setTimeout(()=>b.textContent='메신저용 복사',2000)};
+ setTimeout(()=>b.textContent=copyT(),2000)};
 fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
  data=j.issues.sort((a,b)=>b.date.localeCompare(a.date));src=j.sources||[];
  const u=new Date(j.updated);$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
  $('#hubs').innerHTML=src.map((s,n)=>`<button data-n="${n}" aria-expanded="false" aria-controls="hub">${E(s.n)} ${chev}</button>`).join('');
  $('#fields').innerHTML=['전체','교원·안전','대입·학점제','수업·평가·AI'].map((f,k)=>`<button data-f="${f}" aria-pressed="${!k}">${f}</button>`).join('');
- draw();
+ mode();draw();
 }).catch(()=>{$('#stamp').textContent='';$('#list').innerHTML='<p class="empty">뉴스를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.</p>'});
 }</script></body></html>
