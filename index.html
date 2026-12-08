@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육 뉴스</title>
+<meta name="claude:search" content="교사를 위한 교육 뉴스 모음. 접고 펼 수 있는 쟁점마다 정부, 교원단체, 국회, 언론의 입장을 나란히 비교하고 기사 원문 링크와 생각해 볼 거리를 보여 준다. 교육부와 교육청 바로가기를 열고 닫을 수 있고, 분야 필터와 검색, 헤드라인 목록, 메신저용 복사 기능이 있다. 네이비색의 간결한 뉴스 애그리게이터.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* VOICE work: 동료 교사가 함께 보는 뉴스
+   IDEA 한 쟁점을 여러 입장으로 나란히 보는 대조표
+   PICTURE 펼친 쟁점의 입장 대조표
+   COLOUR 흰 바탕, 네이비, 청회색 계열 입장 띠
+   TYPE Pretendard
+   LAYOUT 얇은 네이비 띠, 닫힌 바로가기, 도구줄, 펼쳐진 쟁점 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1424);--ink:light-dark(#111c33,#eaf0fa);--soft:light-dark(#52607a,#a9b6ce);--line:light-dark(#d8dfea,#2c3a56);--tint:light-dark(#f2f5fa,#16213a);--navy:#14274e;--acc:light-dark(#1d3c78,#a9c4f7);--hi:light-dark(#d5e3fb,#29467c);--gov:light-dark(#14274e,#9dbcf5);--union:light-dark(#3c5f95,#b9cdf0);--assembly:light-dark(#2b6274,#8fcadb);--press:light-dark(#576279,#c3cad8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:3px}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.chev{flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+[open]>summary .chev,[aria-expanded=true] .chev{transform:rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--navy);color:#fff}
+.top .in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:18px 8px}
+h1{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+#stamp{font-size:14px;color:#c9d6ee}
+.top nav.in{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 22px;padding-block:0 8px}
+.top nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#dfe8f8;cursor:pointer}
+.top nav button:hover,.top nav [aria-expanded=true]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.top nav .chev{width:7px;height:7px}
+.top :focus-visible{outline-color:#fff}
+#hub{background:var(--tint);border-bottom:1px solid var(--line)}
+#hub .in{padding-block:8px 14px}
+</style>
+<header class="top"><div class="in"><h1>교육 뉴스</h1><p id="stamp">불러오는 중입니다</p></div><nav class="in" id="hubs" aria-label="기관·매체 바로가기"></nav></header>
+<section id="hub" aria-label="선택한 기관의 최근 글" hidden></section>
+<style>
+.tools{border-bottom:2px solid var(--ink)}
+.tools .in{display:flex;flex-wrap:wrap;gap:8px 18px;padding-block:12px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.grp button,.copy,.tog{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:3px;cursor:pointer}
+.grp button:hover,.copy:hover,.tog:hover{border-color:var(--ink)}
+.grp button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{flex:1 1 180px;min-height:44px;border:1px solid var(--soft);border-radius:3px;background:var(--bg);padding:0 12px}
+.issue{padding-block:30px 34px;border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h2{font-size:clamp(23px,3vw,31px);font-weight:800;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.heads h2{font-size:20px;margin-bottom:10px}
+.meta{margin-bottom:4px;color:var(--soft);font-size:14px}
+.btns{display:flex;flex:none;gap:6px}.copy,.tog{font-size:14px}
+.tog{display:flex;align-items:center;gap:9px}.tog .chev,#all .chev{width:8px;height:8px}
+.shut .body,.shut .copy{display:none}.shut{padding-block:16px}.shut h2{font-size:20px}
+.fact{max-width:68ch;margin:10px 0 18px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.side{background:var(--tint);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.side h3{padding:8px 14px;font-size:16px;color:var(--bg);background:var(--c)}
+.side p{padding:12px 14px 8px;flex:1}
+.side small{padding:0 14px 12px}
+small{font-size:13px;color:var(--soft)}
+.low{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px 36px}
+.low h3{font-size:15px;margin-bottom:4px}
+.arts li{border-top:1px solid var(--line)}#hub li:first-child{border:0}
+.arts a{display:block;padding:10px 0;text-decoration:none;line-height:1.5}
+.arts a:hover b{background:var(--hi)}
+.arts b{font-weight:500}.arts span{display:block;font-size:13px;color:var(--soft)}
+.note{font-size:15px}.note>p{margin-bottom:10px}
+.ask{margin-top:18px;background:var(--tint);border-radius:6px;padding:14px 16px 4px}
+.ask li{border-top:1px solid var(--line);padding:11px 0 4px}
+.ask li>p{font-weight:500}
+.fold>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--soft)}
+.fold .chev{width:7px;height:7px}.fold p{color:var(--soft);padding-bottom:10px}
+.empty{padding:60px 0}
+footer{padding-block:24px 36px}
+@media(max-width:700px){.low{grid-template-columns:minmax(0,1fr)}.hd{flex-direction:column;gap:10px}.shut .hd{flex-direction:row;align-items:center}.top .in{flex-wrap:wrap;gap:0 16px}}
+</style>
+<div class="tools"><div class="in"><div class="grp" id="fields" role="group" aria-label="분야"></div>
+<div class="grp" id="views" role="group" aria-label="보기 방식"><button data-v="issue" aria-pressed="true">입장 비교</button><button data-v="head" aria-pressed="false">헤드라인만</button></div>
+<div class="grp"><button id="all">모두 접기</button></div>
+<input id="q" type="search" placeholder="쟁점, 단체, 매체 검색" aria-label="뉴스 검색"></div></div>
+<main class="in" id="list"></main>
+<footer class="in"><small>입장은 기사 본문이나 발췌를 Claude가 요약했습니다. 인용하기 전에 원문을 확인해 주세요.</small></footer>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//.test(u)?E(u):'#',day=d=>{const[,m,x]=d.split('-');return +m+'월 '+ +x+'일'};
+const link=(u,t)=>`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`,chev='<i class="chev" aria-hidden="true"></i>';
+let data=[],src=[],field='전체',view='issue',hub=-1;
+const art=a=>`<li>${link(a.u,`<b>${E(a.h)}</b><span>${E([a.m,a.d].filter(Boolean).join(', '))}${a.o?', 공식 자료':''}</span>`)}</li>`;
+const fold=(t,p)=>`<details class="fold"><summary>${t} ${chev}</summary><p>${p}</p></details>`;
+const shut=new Set(),tog=s=>(s?'펼치기 ':'접기 ')+chev;
+const KINDS=['gov','union','assembly','press'];
+const issue=i=>`<article class="issue${shut.has(i.id)?' shut':''}"><div class="hd"><div><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2></div><div class="btns"><button class="copy" data-id="${E(i.id)}">메신저용 복사</button><button class="tog" data-id="${E(i.id)}" aria-expanded="${!shut.has(i.id)}" aria-label="${E(i.title)} 내용">${tog(shut.has(i.id))}</button></div></div>
+<div class="body"><p class="fact">${E(i.fact)}</p>
+${i.sides.length?`<div class="sides">${i.sides.map(s=>`<section class="side" style="--c:var(--${KINDS.includes(s.kind)?s.kind:'press'})"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join('')}</div>`:''}
+<div class="low"><section><h3>기사 원문</h3><ul class="arts">${i.articles.map(art).join('')}</ul></section>
+<div class="note"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}
+${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li><p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div></div></article>`;
+const heads=i=>`<section class="issue heads"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2><ul class="arts">${i.articles.map(art).join('')}</ul></section>`;
+const label=()=>{$('#all').hidden=view!=='issue';$('#all').textContent=data.length&&shut.size===data.length?'모두 펼치기':'모두 접기'};
+const draw=()=>{label();const q=$('#q').value.trim().toLowerCase();
+ const l=data.filter(i=>(field==='전체'||i.field===field)&&(!q||JSON.stringify([i.title,i.fact,i.check,i.ask,i.sides,i.articles.map(a=>[a.h,a.m])]).toLowerCase().includes(q)));
+ $('#list').innerHTML=l.map(view==='issue'?issue:heads).join('')||'<p class="empty">맞는 뉴스가 없습니다. 검색어를 지우거나 다른 분야를 골라 보세요.</p>'};
+$('#views').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}};
+$('#hubs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;hub=hub===n?-1:n;
+ document.querySelectorAll('#hubs button').forEach((x,k)=>x.setAttribute('aria-expanded',k===hub));
+ const s=src[hub];$('#hub').hidden=!s;
+ if(s)$('#hub').innerHTML=`<div class="in"><ul class="arts">${s.a.map(art).join('')}<li>${link(s.u,`<b style="font-weight:700;color:var(--acc)">${E(s.n)} ${E(s.go)} 더 보기</b>${s.t?`<span>${E(s.t)}</span>`:''}`)}</li></ul></div>`};
+$('#fields').onclick=e=>{const b=e.target.closest('button');if(b){field=b.dataset.f;document.querySelectorAll('#fields button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}};
+$('#q').oninput=draw;
+$('#all').onclick=()=>{const open=shut.size===data.length;shut.clear();if(!open)data.forEach(i=>shut.add(i.id));draw()};
+$('#list').onclick=async e=>{const t0=e.target.closest('.tog');if(t0){const id=t0.dataset.id,s=!shut.has(id);s?shut.add(id):shut.delete(id);t0.closest('.issue').classList.toggle('shut',s);t0.setAttribute('aria-expanded',!s);t0.innerHTML=tog(s);label();return}
+ const b=e.target.closest('.copy');if(!b)return;const i=data.find(x=>x.id===b.dataset.id);
+ const t=`[${i.title}]\n${i.fact}\n\n`+i.sides.map(s=>`- ${s.who}: ${s.say}`).join('\n')+(i.sides.length?'\n\n':'')+i.articles.map(a=>`${a.h} (${a.m})\n${a.u}`).join('\n');
+ try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{b.textContent='복사하지 못했습니다'}
+ setTimeout(()=>b.textContent='메신저용 복사',2000)};
+fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ data=j.issues.sort((a,b)=>b.date.localeCompare(a.date));src=j.sources||[];
+ const u=new Date(j.updated);$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
+ $('#hubs').innerHTML=src.map((s,n)=>`<button data-n="${n}" aria-expanded="false" aria-controls="hub">${E(s.n)} ${chev}</button>`).join('');
+ $('#fields').innerHTML=['전체','교원·안전','대입·학점제','수업·평가·AI'].map((f,k)=>`<button data-f="${f}" aria-pressed="${!k}">${f}</button>`).join('');
+ draw();
+}).catch(()=>{$('#stamp').textContent='';$('#list').innerHTML='<p class="empty">뉴스를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.</p>'});
+}</script></body></html>
