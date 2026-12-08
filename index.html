@@ -50,6 +50,7 @@ h1{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
 h2{font-size:clamp(23px,3vw,31px);font-weight:800;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .heads h2{font-size:20px;margin-bottom:10px}
 .meta{margin-bottom:4px;color:var(--soft);font-size:14px}
+.new{margin-left:10px;color:#1f5fd6;font-weight:600;white-space:nowrap}.new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:2px}
 .btns{display:flex;flex:none;gap:6px}.copy,.tog{font-size:14px}
 .tog{display:flex;align-items:center;gap:9px}.tog .chev,#all .chev{width:8px;height:8px}
 .shut .body,.shut .copy{display:none}.shut{padding-block:16px}.shut h2{font-size:20px}
@@ -106,6 +107,7 @@ footer{padding-block:12px 40px}
 .say h3,.chk h3{font-size:16px;color:var(--acc);margin-bottom:3px}.say small{display:block;margin-top:6px;line-height:2}
 .det .arts li:first-child{border:0}.det .arts a{padding:14px 0}
 .chk{background:var(--tint);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:15px}.chk p+p{margin-top:8px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding:16px;background:var(--tint);border-radius:10px;text-decoration:none}.next small{display:block}.next b{font-weight:600;line-height:1.45}.next .chev{transform:rotate(-45deg)}
 .say .fold>summary{min-height:44px}.scene{font-size:15px;line-height:1.65}.scene span+span{margin-top:6px}.say .fold p{padding-bottom:0}
 }
 </style>
@@ -122,29 +124,31 @@ const url=u=>/^https:\/\//.test(u)?E(u):'#',day=d=>{const[,m,x]=d.split('-');ret
 const link=(u,t)=>`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`,chev='<i class="chev" aria-hidden="true"></i>';
 let data=[],src=[],field='전체',view='issue',hub=-1;
 const art=a=>`<li>${link(a.u,`<b>${E(a.h)}</b><span>${E([a.m,a.d].filter(Boolean).join(', '))}${a.o?', 공식 자료':''}</span>`)}</li>`;
+let since='9999';const fresh=i=>i.date>=since?'<span class="new">새 소식</span>':'';
 const scene=k=>k.s?`<div class="scene">${k.s.split('\n').map(x=>`<span>${E(x)}</span>`).join('')}</div>`:'';
 const fold=(t,p)=>`<details class="fold"><summary>${t} ${chev}</summary><p>${p}</p></details>`;
 const M=matchMedia('(max-width:700px)'),SITE='https://jeongin18.github.io/edu-news/';let tab='',listY=0,fromList=false;
 const shut=new Set(),tog=s=>(s?'펼치기 ':'접기 ')+chev;
 const KINDS=['gov','union','assembly','press'];
-const issue=i=>`<article id="${E(i.id)}" class="issue${shut.has(i.id)?' shut':''}"><div class="hd"><div><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2></div><div class="btns"><button class="copy" data-id="${E(i.id)}">메신저용 복사</button><button class="tog" data-id="${E(i.id)}" aria-expanded="${!shut.has(i.id)}" aria-label="${E(i.title)} 내용">${tog(shut.has(i.id))}</button></div></div>
+const issue=i=>`<article id="${E(i.id)}" class="issue${shut.has(i.id)?' shut':''}"><div class="hd"><div><p class="meta">${E(i.field)}, ${day(i.date)}${fresh(i)}</p><h2>${E(i.title)}</h2></div><div class="btns"><button class="copy" data-id="${E(i.id)}">메신저용 복사</button><button class="tog" data-id="${E(i.id)}" aria-expanded="${!shut.has(i.id)}" aria-label="${E(i.title)} 내용">${tog(shut.has(i.id))}</button></div></div>
 <div class="body"><p class="fact">${E(i.fact)}</p>
 ${i.sides.length?`<div class="sides">${i.sides.map(s=>`<section class="side" style="--c:var(--${KINDS.includes(s.kind)?s.kind:'press'})"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join('')}</div>`:''}
 <div class="low"><section><h3>기사 원문</h3><ul class="arts">${i.articles.map(art).join('')}</ul></section>
 <div class="note"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}
 ${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li>${scene(k)}<p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div></div></article>`;
-const heads=i=>`<section class="issue heads"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2><ul class="arts">${i.articles.map(art).join('')}</ul></section>`;
+const heads=i=>`<section class="issue heads"><p class="meta">${E(i.field)}, ${day(i.date)}${fresh(i)}</p><h2>${E(i.title)}</h2><ul class="arts">${i.articles.map(art).join('')}</ul></section>`;
+const pick=()=>{const q=$('#q').value.trim().toLowerCase();return data.filter(i=>(field==='전체'||i.field===field)&&(!q||JSON.stringify([i.title,i.fact,i.check,i.ask,i.sides,i.articles.map(a=>[a.h,a.m])]).toLowerCase().includes(q)))};
+const after=c=>{const l=pick(),n=l[l.findIndex(i=>i.id===c.id)+1];return n?`<a class="next" href="#${E(n.id)}"><span><small>다음 쟁점</small><b>${E(n.title)}</b></span>${chev}</a>`:''};
 const cur=()=>M.matches&&data.find(i=>'#'+i.id===location.hash);
-const row=i=>`<a class="row" href="#${E(i.id)}"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2></a>`;
+const row=i=>`<a class="row" href="#${E(i.id)}"><p class="meta">${E(i.field)}, ${day(i.date)}${fresh(i)}</p><h2>${E(i.title)}</h2></a>`;
 const detail=i=>{const T=[['say','입장',i.sides.length],['art','기사',i.articles.length],['ask','생각해 볼 거리',(i.ask||[]).length]].filter(t=>t[2]);if(!T.some(t=>t[0]===tab))tab=T[0][0];
  const P={say:()=>i.sides.map(s=>`<section class="say"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join(''),
   art:()=>`<ul class="arts">${i.articles.map(art).join('')}</ul><section class="chk"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}</section>`,
   ask:()=>i.ask.map(k=>`<div class="say think">${scene(k)}<p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</div>`).join('')};
- return `<article class="det"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2 tabindex="-1">${E(i.title)}</h2><p class="fact">${E(i.fact)}</p><div class="seg" role="tablist">${T.map(t=>`<button role="tab" data-t="${t[0]}" id="t-${t[0]}" aria-controls="pane" aria-selected="${t[0]===tab}">${t[1]}${t[0]==='ask'?'':' '+t[2]}</button>`).join('')}</div><div id="pane" role="tabpanel" aria-labelledby="t-${tab}">${P[tab]()}</div></article>`};
+ return `<article class="det"><p class="meta">${E(i.field)}, ${day(i.date)}${fresh(i)}</p><h2 tabindex="-1">${E(i.title)}</h2><p class="fact">${E(i.fact)}</p><div class="seg" role="tablist">${T.map(t=>`<button role="tab" data-t="${t[0]}" id="t-${t[0]}" aria-controls="pane" aria-selected="${t[0]===tab}">${t[1]}${t[0]==='ask'?'':' '+t[2]}</button>`).join('')}</div><div id="pane" role="tabpanel" aria-labelledby="t-${tab}">${P[tab]()}</div>${after(i)}</article>`};
 const label=()=>{$('#all').hidden=view!=='issue';$('#all').textContent=data.length&&shut.size===data.length?'모두 펼치기':'모두 접기'};
 const draw=()=>{label();const c=cur();document.body.classList.toggle('isdet',!!c);if(c){$('#list').innerHTML=detail(c);return}
- const q=$('#q').value.trim().toLowerCase();
- const l=data.filter(i=>(field==='전체'||i.field===field)&&(!q||JSON.stringify([i.title,i.fact,i.check,i.ask,i.sides,i.articles.map(a=>[a.h,a.m])]).toLowerCase().includes(q)));
+  const l=pick();
  $('#list').innerHTML=l.map(M.matches?row:view==='issue'?issue:heads).join('')||'<p class="empty">맞는 뉴스가 없습니다. 검색어를 지우거나 다른 분야를 골라 보세요.</p>'};
 $('#views').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}};
 $('#hubs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;hub=hub===n?-1:n;
@@ -162,7 +166,7 @@ $('#sb').onclick=()=>{const o=$('.tools').classList.toggle('find');$('#sb').setA
 $('#send').onclick=async()=>{const i=cur(),b=$('#send'),u=SITE+'#'+i.id,say=t=>{b.textContent=t;setTimeout(()=>b.textContent='공유',2000)};
  if(navigator.share)try{await navigator.share({title:i.title,text:i.title,url:u});return}catch(x){if(x.name==='AbortError')return}
  try{await navigator.clipboard.writeText(i.title+'\n'+u);say('복사했습니다')}catch{say('복사하지 못했습니다')}};
-$('#list').onclick=async e=>{if(e.target.closest('.row')){listY=scrollY;fromList=true;return}const sg=e.target.closest('.seg button');if(sg){tab=sg.dataset.t;draw();$('#t-'+tab).focus({preventScroll:true});return}
+$('#list').onclick=async e=>{const nx=e.target.closest('.next');if(nx){e.preventDefault();history.replaceState(null,'',nx.getAttribute('href'));go();return}if(e.target.closest('.row')){listY=scrollY;fromList=true;return}const sg=e.target.closest('.seg button');if(sg){tab=sg.dataset.t;draw();$('#t-'+tab).focus({preventScroll:true});return}
  const t0=e.target.closest('.tog');if(t0){const id=t0.dataset.id,s=!shut.has(id);s?shut.add(id):shut.delete(id);t0.closest('.issue').classList.toggle('shut',s);t0.setAttribute('aria-expanded',!s);t0.innerHTML=tog(s);label();return}
  const b=e.target.closest('.copy');if(!b)return;const i=data.find(x=>x.id===b.dataset.id);
  const t=`[${i.title}]\n${i.fact}\n\n`+i.sides.map(s=>`- ${s.who}: ${s.say}`).join('\n')+(i.sides.length?'\n\n':'')+i.articles.map(a=>`${a.h} (${a.m})\n${a.u}`).join('\n');
@@ -170,7 +174,7 @@ $('#list').onclick=async e=>{if(e.target.closest('.row')){listY=scrollY;fromList
  setTimeout(()=>b.textContent='메신저용 복사',2000)};
 fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
  data=j.issues.sort((a,b)=>b.date.localeCompare(a.date));src=j.sources||[];
- const u=new Date(j.updated);$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
+ const u=new Date(j.updated),y=new Date(u.getFullYear(),u.getMonth(),u.getDate()-1);since=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
  $('#hubs').innerHTML=src.map((s,n)=>`<button data-n="${n}" aria-expanded="false" aria-controls="hub">${E(s.n)} ${chev}</button>`).join('');
  $('#fields').innerHTML=['전체','교원·안전','대입·학점제','수업·평가·AI'].map((f,k)=>`<button data-f="${f}" aria-pressed="${!k}">${f}</button>`).join('');
  draw();if(!M.matches&&location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
