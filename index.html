@@ -168,7 +168,7 @@ $('#list').onclick=async e=>{if(e.target.closest('.row')){listY=scrollY;fromList
  const t=`[${i.title}]\n${i.fact}\n\n`+i.sides.map(s=>`- ${s.who}: ${s.say}`).join('\n')+(i.sides.length?'\n\n':'')+i.articles.map(a=>`${a.h} (${a.m})\n${a.u}`).join('\n');
  try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch{b.textContent='복사하지 못했습니다'}
  setTimeout(()=>b.textContent='메신저용 복사',2000)};
-fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
  data=j.issues.sort((a,b)=>b.date.localeCompare(a.date));src=j.sources||[];
  const u=new Date(j.updated);$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
  $('#hubs').innerHTML=src.map((s,n)=>`<button data-n="${n}" aria-expanded="false" aria-controls="hub">${E(s.n)} ${chev}</button>`).join('');
