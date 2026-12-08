@@ -82,6 +82,17 @@ footer{padding-block:32px 36px}
 #fb div{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px}
 #fb button{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}#fb button:disabled{opacity:.55}
 .mb,#bar{display:none}
+@media(min-width:701px){
+.tools{border-bottom:1px solid var(--line)}.tools .in{gap:0 26px;padding-block:8px 0;flex-wrap:nowrap}.tools .grp{flex:none;flex-wrap:nowrap}.tools button{white-space:nowrap}
+#fields{gap:0 28px;margin-right:auto}
+.tools .grp button{border:0;border-radius:0;padding:0;background:none;color:var(--soft)}
+#fields button{min-height:54px;font-size:17px;border-bottom:3px solid transparent;margin-bottom:-1px}
+#fields button:hover,#views button:hover,#all:hover{color:var(--ink)}
+#fields button[aria-pressed=true]{background:none;color:var(--navy);font-weight:700;border-color:var(--navy)}
+#views{gap:14px}#views button,#all{font-size:14px;min-height:44px}
+#views button[aria-pressed=true]{background:none;color:var(--ink);font-weight:700}
+#q{flex:0 1 210px;min-height:38px;border:0;border-radius:8px;background:var(--tint);font-size:15px}}
+@media(min-width:701px) and (max-width:960px){.tools .in{gap:0 16px}#fields{gap:0 18px}#fields button{font-size:16px}#views{gap:10px}}
 /* 모바일: 목록 화면과 쟁점 화면. 기준은 스크립트의 M과 같다 */
 @media(max-width:700px){
 .in{padding-inline:20px}
@@ -118,7 +129,7 @@ footer{padding-block:28px 40px;border-top:8px solid var(--tint)}
 <div class="tools"><div class="in"><div class="grp" id="fields" role="group" aria-label="분야"></div>
 <div class="grp" id="views" role="group" aria-label="보기 방식"><button data-v="issue" aria-pressed="true">입장 비교</button><button data-v="head" aria-pressed="false">헤드라인만</button></div>
 <div class="grp" id="allw"><button id="all">모두 접기</button></div>
-<input id="q" type="search" placeholder="쟁점, 단체, 매체 검색" aria-label="뉴스 검색"></div></div>
+<input id="q" type="search" placeholder="검색" aria-label="뉴스 검색"></div></div>
 <div id="bar"><button id="back"><i class="chev" aria-hidden="true"></i>목록</button><button id="send">공유</button></div>
 <main class="in" id="list"></main>
 <footer class="in"><form id="fb"><label for="fbt">의견 보내기</label><p>개선하면 좋을 점이나 틀린 내용을 알려 주세요. 이름 없이 전달됩니다.</p>
