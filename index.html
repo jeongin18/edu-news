@@ -188,7 +188,7 @@ fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}
  data=j.issues.sort((a,b)=>b.date.localeCompare(a.date));src=j.sources||[];
  const u=new Date(j.updated),y=new Date(u.getFullYear(),u.getMonth(),u.getDate()-1);since=[y.getFullYear(),String(y.getMonth()+1).padStart(2,'0'),String(y.getDate()).padStart(2,'0')].join('-');$('#stamp').textContent=`${u.getMonth()+1}월 ${u.getDate()}일 기준`;
  $('#hubs').innerHTML=src.map((s,n)=>`<button data-n="${n}" aria-expanded="false" aria-controls="hub">${E(s.n)} ${chev}</button>`).join('');
- $('#fields').innerHTML=['전체','교원·안전','대입·학점제','수업·평가·AI'].map((f,k)=>`<button data-f="${f}" aria-pressed="${!k}">${f}</button>`).join('');
+ $('#fields').innerHTML=['전체','교원·안전','대입·학점제','수업·평가·AI','진로'].map((f,k)=>`<button data-f="${f}" aria-pressed="${!k}">${f}</button>`).join('');
  draw();if(!M.matches&&location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }).catch(()=>{$('#stamp').textContent='';$('#list').innerHTML='<p class="empty">뉴스를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.</p>'});
 }</script></body></html>

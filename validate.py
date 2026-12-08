@@ -12,7 +12,7 @@ need(3 <= len(I) <= 12, "쟁점은 3~12개여야 합니다"); need(len(ids) == l
 for i in I:
     t = i["id"]
     need(re.fullmatch(r"[a-z0-9-]+", t), t + ": id 형식")
-    need(i["field"] in ("교원·안전", "대입·학점제", "수업·평가·AI"), t + ": field 값")
+    need(i["field"] in ("교원·안전", "대입·학점제", "수업·평가·AI", "진로"), t + ": field 값")
     need(re.fullmatch(r"\d{4}-\d\d-\d\d", i["date"]) and i["date"] <= now.strftime("%Y-%m-%d"), t + ": date")
     need(all(i.get(k) for k in ("title", "fact", "check")), t + ": title, fact, check 필요")
     need(len(i["articles"]) >= 2, t + ": 출처 2곳 이상 필요")
