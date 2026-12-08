@@ -21,6 +21,10 @@ for i in I:
     for s in i["sides"]:
         need(s["kind"] in ("gov", "union", "assembly", "press") and s["who"] and s["say"], t + ": sides 값")
         need(s["src"] and all(0 <= n < len(i["articles"]) for n in s["src"]), t + ": sides.src 번호")
+    o = i.get("official") or {}; src = o.get("src", [])
+    need(o.get("v") in ("deny", "match", "part", "none") and o.get("say"), t + ": official.v(deny, match, part, none)와 say 필요")
+    need(all(0 <= n < len(i["articles"]) for n in src) and (src or o.get("v") == "none"), t + ": official.src 번호")
+    need(o.get("v") not in ("deny", "match") or any(i["articles"][n].get("o") for n in src if n < len(i["articles"])), t + ": deny, match는 공식 자료(o:1) 근거 필요")
     need(i["sides"] or i.get("missing"), t + ": sides가 없으면 missing 필요")
     need(len(i["ask"]) == 3 and all(k["q"] and k["p"] for k in i["ask"]) and [bool(k.get("s")) for k in i["ask"]] == [True, True, False], t + ": ask 3개 필요(앞의 2개는 s 있음, 마지막은 s 없음)")
 need([s["n"] for s in d["sources"]] == ["교육부", "서울시교육청", "경기도교육청", "한국교육신문", "교육언론 창", "EBS 뉴스"], "sources 6곳의 이름과 순서")
