@@ -26,6 +26,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .top{background:var(--navy);color:#fff}
 .top .in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:18px 8px}
 h1{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+h1 a{display:inline-block;padding-block:6px;margin-block:-6px;color:inherit;text-decoration:none}
 #stamp{font-size:14px;color:#c9d6ee}
 .top nav.in{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 22px;padding-block:0 8px}
 .top nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#dfe8f8;cursor:pointer}
@@ -35,7 +36,7 @@ h1{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
 #hub{background:var(--tint);border-bottom:1px solid var(--line)}
 #hub .in{padding-block:8px 14px}
 </style>
-<header class="top"><div class="in hd1"><h1>교육 뉴스</h1><p id="stamp">불러오는 중입니다</p><div class="mb"><button id="mn" aria-expanded="false" aria-controls="hubs">바로가기</button><button id="sb" aria-label="검색" aria-expanded="false" aria-controls="q"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div></div><nav class="in" id="hubs" aria-label="기관·매체 바로가기"></nav></header>
+<header class="top"><div class="in hd1"><h1><a href="./" title="새로 고침">교육 뉴스</a></h1><p id="stamp">불러오는 중입니다</p><div class="mb"><button id="mn" aria-expanded="false" aria-controls="hubs">바로가기</button><button id="sb" aria-label="검색" aria-expanded="false" aria-controls="q"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div></div><nav class="in" id="hubs" aria-label="기관·매체 바로가기"></nav></header>
 <section id="hub" aria-label="선택한 기관의 최근 글" hidden></section>
 <style>
 .tools{border-bottom:2px solid var(--ink)}
