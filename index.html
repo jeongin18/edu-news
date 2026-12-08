@@ -70,6 +70,8 @@ small{font-size:13px;color:var(--soft)}
 .ask{margin-top:18px;background:var(--tint);border-radius:6px;padding:14px 16px 4px}
 .ask li{border-top:1px solid var(--line);padding:11px 0 4px}
 .ask li>p{font-weight:500}
+.scene{font-size:14px;line-height:1.6;color:var(--soft);border-left:2px solid var(--line);padding-left:12px;margin:2px 0 10px}.scene span{display:block}.scene span+span{margin-top:3px}
+.think>p{font-weight:500}
 .fold>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--soft)}
 .fold .chev{width:7px;height:7px}.fold p{color:var(--soft);padding-bottom:10px}
 .empty{padding:60px 0}
@@ -104,7 +106,7 @@ footer{padding-block:12px 40px}
 .say h3,.chk h3{font-size:16px;color:var(--acc);margin-bottom:3px}.say small{display:block;margin-top:6px;line-height:2}
 .det .arts li:first-child{border:0}.det .arts a{padding:14px 0}
 .chk{background:var(--tint);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:15px}.chk p+p{margin-top:8px}
-.say .fold>summary{min-height:44px}.say .fold p{padding-bottom:0}
+.say .fold>summary{min-height:44px}.scene{font-size:15px;line-height:1.65}.scene span+span{margin-top:6px}.say .fold p{padding-bottom:0}
 }
 </style>
 <div class="tools"><div class="in"><div class="grp" id="fields" role="group" aria-label="분야"></div>
@@ -113,13 +115,14 @@ footer{padding-block:12px 40px}
 <input id="q" type="search" placeholder="쟁점, 단체, 매체 검색" aria-label="뉴스 검색"></div></div>
 <div id="bar"><button id="back"><i class="chev" aria-hidden="true"></i>목록</button><button id="send">공유</button></div>
 <main class="in" id="list"></main>
-<footer class="in"><small>입장은 기사 본문이나 발췌를 Claude가 요약했습니다. 인용하기 전에 원문을 확인해 주세요.</small></footer>
+<footer class="in"><small>입장은 기사 본문이나 발췌를 Claude가 요약했습니다. 인용하기 전에 원문을 확인해 주세요. '생각해 볼 거리'의 장면은 이해를 돕기 위해 만든 상황입니다.</small></footer>
 <script>{
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https:\/\//.test(u)?E(u):'#',day=d=>{const[,m,x]=d.split('-');return +m+'월 '+ +x+'일'};
 const link=(u,t)=>`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`,chev='<i class="chev" aria-hidden="true"></i>';
 let data=[],src=[],field='전체',view='issue',hub=-1;
 const art=a=>`<li>${link(a.u,`<b>${E(a.h)}</b><span>${E([a.m,a.d].filter(Boolean).join(', '))}${a.o?', 공식 자료':''}</span>`)}</li>`;
+const scene=k=>k.s?`<div class="scene">${k.s.split('\n').map(x=>`<span>${E(x)}</span>`).join('')}</div>`:'';
 const fold=(t,p)=>`<details class="fold"><summary>${t} ${chev}</summary><p>${p}</p></details>`;
 const M=matchMedia('(max-width:700px)'),SITE='https://jeongin18.github.io/edu-news/';let tab='',listY=0,fromList=false;
 const shut=new Set(),tog=s=>(s?'펼치기 ':'접기 ')+chev;
@@ -129,14 +132,14 @@ const issue=i=>`<article id="${E(i.id)}" class="issue${shut.has(i.id)?' shut':''
 ${i.sides.length?`<div class="sides">${i.sides.map(s=>`<section class="side" style="--c:var(--${KINDS.includes(s.kind)?s.kind:'press'})"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join('')}</div>`:''}
 <div class="low"><section><h3>기사 원문</h3><ul class="arts">${i.articles.map(art).join('')}</ul></section>
 <div class="note"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}
-${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li><p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div></div></article>`;
+${i.ask?.length?`<section class="ask"><h3>생각해 볼 거리</h3><ul>${i.ask.map(k=>`<li>${scene(k)}<p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</li>`).join('')}</ul></section>`:''}</div></div></div></article>`;
 const heads=i=>`<section class="issue heads"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2><ul class="arts">${i.articles.map(art).join('')}</ul></section>`;
 const cur=()=>M.matches&&data.find(i=>'#'+i.id===location.hash);
 const row=i=>`<a class="row" href="#${E(i.id)}"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2>${E(i.title)}</h2></a>`;
 const detail=i=>{const T=[['say','입장',i.sides.length],['art','기사',i.articles.length],['ask','생각해 볼 거리',(i.ask||[]).length]].filter(t=>t[2]);if(!T.some(t=>t[0]===tab))tab=T[0][0];
  const P={say:()=>i.sides.map(s=>`<section class="say"><h3>${E(s.who)}</h3><p>${E(s.say)}</p><small>근거: ${s.src.filter(n=>i.articles[n]).map(n=>link(i.articles[n].u,E(i.articles[n].m))).join(', ')}</small></section>`).join(''),
   art:()=>`<ul class="arts">${i.articles.map(art).join('')}</ul><section class="chk"><h3>검토한 내용</h3><p>${E(i.check)}</p>${i.missing?`<p>${E(i.missing)}</p>`:''}</section>`,
-  ask:()=>i.ask.map(k=>`<div class="say"><p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</div>`).join('')};
+  ask:()=>i.ask.map(k=>`<div class="say think">${scene(k)}<p>${E(k.q)}</p>${fold('생각의 실마리',E(k.p))}</div>`).join('')};
  return `<article class="det"><p class="meta">${E(i.field)}, ${day(i.date)}</p><h2 tabindex="-1">${E(i.title)}</h2><p class="fact">${E(i.fact)}</p><div class="seg" role="tablist">${T.map(t=>`<button role="tab" data-t="${t[0]}" id="t-${t[0]}" aria-controls="pane" aria-selected="${t[0]===tab}">${t[1]}${t[0]==='ask'?'':' '+t[2]}</button>`).join('')}</div><div id="pane" role="tabpanel" aria-labelledby="t-${tab}">${P[tab]()}</div></article>`};
 const label=()=>{$('#all').hidden=view!=='issue';$('#all').textContent=data.length&&shut.size===data.length?'모두 펼치기':'모두 접기'};
 const draw=()=>{label();const c=cur();document.body.classList.toggle('isdet',!!c);if(c){$('#list').innerHTML=detail(c);return}

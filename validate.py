@@ -22,7 +22,7 @@ for i in I:
         need(s["kind"] in ("gov", "union", "assembly", "press") and s["who"] and s["say"], t + ": sides 값")
         need(s["src"] and all(0 <= n < len(i["articles"]) for n in s["src"]), t + ": sides.src 번호")
     need(i["sides"] or i.get("missing"), t + ": sides가 없으면 missing 필요")
-    need(len(i["ask"]) == 3 and all(k["q"] and k["p"] for k in i["ask"]), t + ": ask 3개 필요")
+    need(len(i["ask"]) == 2 and all(k.get("s") and k["q"] and k["p"] for k in i["ask"]), t + ": ask 2개(s, q, p) 필요")
 need([s["n"] for s in d["sources"]] == ["교육부", "서울시교육청", "경기도교육청", "한국교육신문", "교육언론 창", "EBS 뉴스"], "sources 6곳의 이름과 순서")
 for s in d["sources"]:
     need(s["u"].startswith("https://") and s["a"] and all(a["h"] and a["d"] and a["u"].startswith("https://") for a in s["a"]), s["n"] + ": 링크")
