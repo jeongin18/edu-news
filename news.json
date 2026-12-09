@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:27:58+09:00",
+ "updated": "2026-12-10T06:58:29+09:00",
  "issues": [
   {
    "id": "school-safety",
@@ -574,6 +574,13 @@
      "m": "세계일보",
      "d": "12.8",
      "u": "https://www.segye.com/newsView/20261208515434"
+    },
+    {
+     "h": "인공지능 “진로쌤”으로 더 촘촘해지는 학교 진로·학업설계 상담",
+     "m": "교육부",
+     "d": "12.8",
+     "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108018&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=020402&opType=N",
+     "o": 1
     }
    ],
    "ask": [
@@ -594,8 +601,9 @@
    ],
    "official": {
     "v": "part",
-    "say": "진로쌤은 이미 운영 중인 서비스로, 교육부 발표를 보도로만 확인했고 원문은 찾지 못했습니다. 성과공유회는 평가원 누리집의 보도자료 제목과 첫 부분에서 날짜와 주제를 확인했습니다. 교원단체의 비판에 대한 교육부의 공식 답변은 찾지 못했습니다.",
+    "say": "교육부 누리집에서 12월 8일 진로쌤 보도자료의 제목을 확인했지만, 본문(첨부)은 읽지 못해 세부 내용은 보도로만 확인했습니다. 성과공유회는 평가원 누리집의 보도자료 제목과 첫 부분에서 날짜와 주제를 확인했습니다. 교원단체의 비판에 대한 교육부의 공식 답변은 찾지 못했습니다.",
     "src": [
+     6,
      3,
      4,
      2
@@ -1164,14 +1172,14 @@
    "u": "https://www.moe.go.kr/main.do?s=moe",
    "a": [
     {
+     "h": "인공지능 “진로쌤”으로 더 촘촘해지는 학교 진로·학업설계 상담",
+     "d": "12.8",
+     "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108018&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=020402&opType=N"
+    },
+    {
      "h": "기업의 문제를 직업계고 학생들이 해결하다",
      "d": "12.8",
      "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108014&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=020402&opType=N"
-    },
-    {
-     "h": "학교 안전 강화 방안 발표",
-     "d": "12.7",
-     "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108015&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=020402&opType=N"
     },
     {
      "h": "[설명자료] 교육부는 학교가 안전한 배움터가 될 수 있도록 모든 역량을 집중해 나가겠습니다",
@@ -1186,19 +1194,19 @@
    "u": "https://enews.sen.go.kr/news/list.do?step1=3&step2=1",
    "a": [
     {
+     "h": "2027학년도 서울특별시교육감 선발 후기고등학교 신입생 원서접수 현황 발표",
+     "d": "12.9",
+     "u": "https://enews.sen.go.kr/news/view.do?bbsSn=192736&step1=3&step2=1"
+    },
+    {
+     "h": "서울시교육청-서울경찰청-서울시여성가족재단, 디지털 성범죄(딥페이크) 예방 ‘안심 동행’ 함께 나선다",
+     "d": "12.9",
+     "u": "https://enews.sen.go.kr/news/view.do?bbsSn=192735&step1=3&step2=1"
+    },
+    {
      "h": "서울시교육청, 초등학생 어휘력 높여 중학교 학습까지 촘촘히 잇는다",
      "d": "12.8",
      "u": "https://enews.sen.go.kr/news/view.do?bbsSn=192742&step1=3&step2=1"
-    },
-    {
-     "h": "2027학년도 국제고, 외국어고, 자사고 자기주도학습전형 원서접수 현황",
-     "d": "12.7",
-     "u": "https://enews.sen.go.kr/news/view.do?bbsSn=192743&step1=3&step2=1"
-    },
-    {
-     "h": "고3 수능 이후 교육공백 해소를 위한 학교급전환기 교육과정 운영 내실화 추진",
-     "d": "12.1",
-     "u": "https://enews.sen.go.kr/news/view.do?bbsSn=192688&step1=3&step2=1"
     }
    ]
   },
@@ -1226,19 +1234,19 @@
    "u": "https://www.hangyo.com/",
    "a": [
     {
+     "h": "한국어 열풍 해외학교 3100개 넘어",
+     "d": "12.9",
+     "u": "https://www.hangyo.com/news/article.html?no=110363"
+    },
+    {
+     "h": "[현장기고] 부정행위 적발, 신고만 기다릴 것인가",
+     "d": "12월 초",
+     "u": "https://www.hangyo.com/news/article.html?no=110360"
+    },
+    {
      "h": "실효성 있는 학교 안전대책 마련하라",
      "d": "12.8",
      "u": "https://www.hangyo.com/news/article.html?no=110352"
-    },
-    {
-     "h": "학교 안전대책 미흡…예산·인력 확보해야",
-     "d": "12.7",
-     "u": "https://www.hangyo.com/news/article.html?no=110347"
-    },
-    {
-     "h": "학생 마음건강 지원 확대…위기 중증도 감소",
-     "d": "12.7",
-     "u": "https://www.hangyo.com/news/article.html?no=110341"
     }
    ]
   },
@@ -1253,14 +1261,14 @@
      "u": "https://www.educhang.co.kr/news/articleView.html?idxno=10531"
     },
     {
-     "h": "교직 위기에도 중·고생 희망 직업 12년째 '교사' 1위",
+     "h": "사건은 끝나도, 학교의 위기는 끝나지 않는다",
      "d": "12월 초",
-     "u": "https://www.educhang.co.kr/news/articleView.html?idxno=10517"
+     "u": "https://www.educhang.co.kr/news/articleView.html?idxno=10528"
     },
     {
-     "h": "학교 안전, 국가가 책임진다…2030년까지 모든 학교에 전문 경비 인력 배치",
+     "h": "“AI시대, 입시경쟁과 대학서열 해소해야”",
      "d": "12월 초",
-     "u": "https://www.educhang.co.kr/news/articleView.html?idxno=10516"
+     "u": "https://www.educhang.co.kr/news/articleView.html?idxno=10527"
     }
    ]
   },
